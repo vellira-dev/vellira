@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 // Fail-closed, source-pinned npm postinstall patch for the Native Starter only.
-// This is an interim candidate until a supported node-forge fix ships.
+// Retain the historical 1.4.0 patch fallback, but accept only fully verified published 1.4.4 bytes.
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
@@ -20,15 +20,14 @@ const patchFile = path.join(__dirname, 'node-forge-1.4.0-candidate.patch');
 const forgeVersion = JSON.parse(fs.readFileSync(packagePath, 'utf8')).version;
 if (forgeVersion === '1.4.4') {
   // Published 1.4.4 (npm tarball SRI-pinned by package-lock and npm ci).
-  // RSA source matches independently reviewed upstream v1.4.4
-  // (both sha256:6632e195...faf95a87f). This does NOT attest the other
-  // 1.4.3 security fixes: npm ci must verify the complete pinned tarball.
+  // RSA source SHA-256 is taken from upstream forge tag v1.4.4.
+  // The full published npm tarball must also pass npm ci's lockfile SRI verification.
   const lock = JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8'));
   assert.equal(lock.packages['']?.devDependencies?.['node-forge'], '1.4.4');
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
   assert.equal(manifest.devDependencies?.['node-forge'], '1.4.4');
   assert.equal(manifest.overrides?.['node-forge'], '1.4.4');
-  assert.equal(lock.packages['node_modules/node-forge']?.version, '1.4.3');
+  assert.equal(lock.packages['node_modules/node-forge']?.version, '1.4.4');
   assert.equal(lock.packages['node_modules/node-forge']?.integrity,
     'sha512-T6VRRpF3+czIGcXW/LOeoD7Ej28d8CF1UMEAbJyJRUtYMvyXAgxUPW2kbUibumvV9LiUQAznJOFyeYclzSJMMg==', 'Unreviewed published node-forge tarball');
   // Compare installed RSA bytes with reviewed upstream v1.4.4 before accepting the installed package.
@@ -37,13 +36,13 @@ if (forgeVersion === '1.4.4') {
   const rsaBytes = fs.readFileSync(target);
   assert.equal(sha256(rsaBytes),
     '7de298acd2ecc2124763430c9d139a2c4cdf9958b1402962f7455703e992cb63',
-    'Unexpected node-forge 1.4.3 rsa.js bytes');
+    'Unexpected node-forge 1.4.4 rsa.js bytes');
   const rsaSource = rsaBytes.toString('utf8');
   assert.ok(rsaSource.includes('_encodeDigestInfo(oid, capture.digest, true)') &&
     rsaSource.includes('d.substring(0, withParameters.length) !== withParameters') &&
     rsaSource.includes('d.substring(0, withoutParameters.length) !== withoutParameters'),
     'Canonical DER RSA verification is missing');
-  console.log('Published node-forge 1.4.3 tarball SRI and RSA SHA-256 verified; no local patch needed');
+  console.log('Published node-forge 1.4.4 tarball SRI and RSA SHA-256 verified; no local patch needed');
   process.exit(0);
 }
 assert.equal(forgeVersion, '1.4.0',
