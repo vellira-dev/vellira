@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Expo CLI 58.1.21: parser source SHA-256 unchanged from reviewed 58.1.19 (no Zod).
+// Expo CLI 58.1.24: parser source SHA-256 unchanged from reviewed 58.1.19 (no Zod).
 // Preserve Vellira's stricter 64 KiB cumulative UTF-8 and 128-item limits.
 // npm ci validates package tarball SRI; this guard pins the reviewed parser
 // source SHA-256 and fails closed when installed bytes or package identities drift.
@@ -19,18 +19,18 @@ const sha256 = (data) => createHash('sha256').update(data).digest('hex');
 // Attested against the exact clean npm CI install and published CLI tarball
 // verified with the package-lock SRI (GitHub Action run 41349253964).
 const APPROVED_SOURCE_SHA256 = 'b1b370abd2c05a281a7fa8bc8600702002bc69bf4079026bdf12b074a1ee60fa';
-const EXPECTED_INTEGRITY = 'sha512-E+27FQ1Y26fVb0p1wVHBFkbe5oQubUXLwF/au5Vy8OCqDWrmbekBQamRI4mBhY15FhZQxAkyK0e6hXcEFKVBOw==';
+const EXPECTED_INTEGRITY = 'sha512-NqK77SSO+kse8s8QQpQPLzySuvp2Ja6tx1ROoCc/H05SwD0DngiCPvMhi0KiNH90D/X8y7eRfHKcEelVgKlwkg==';
 const LOCKED_CLI = 'node_modules/expo/node_modules/@expo/cli';
-assert.equal(metadata.version, '58.1.21', 'Unsupported Expo CLI: source review required');
-assert.equal(lock.packages[LOCKED_CLI]?.version, '58.1.21');
+assert.equal(metadata.version, '58.1.24', 'Unsupported Expo CLI: source review required');
+assert.equal(lock.packages[LOCKED_CLI]?.version, '58.1.24');
 assert.equal(lock.packages[LOCKED_CLI]?.integrity, EXPECTED_INTEGRITY);
-assert.equal(lock.packages['node_modules/expo']?.version, '58.0.26');
-assert.equal(lock.packages['node_modules/@expo/metro-config']?.version, '58.0.23');
-assert.equal(lock.packages['node_modules/react-native']?.version, '0.88.1');
+assert.equal(lock.packages['node_modules/expo']?.version, '58.1.2');
+assert.equal(lock.packages['node_modules/@expo/metro-config']?.version, '58.0.26');
+assert.equal(lock.packages['node_modules/react-native']?.version, '0.88.2');
 assert.equal(lock.packages['node_modules/@expo/schema-utils']?.version, '58.0.3');
-assert.equal(lock.packages['node_modules/node-forge']?.version, '1.4.3');
+assert.equal(lock.packages['node_modules/node-forge']?.version, '1.4.4');
 assert.equal(lock.packages['node_modules/node-forge']?.integrity,
-  'sha512-P6wzfh6t70avmV8FrVEAd/36sOPJQ+hkaJVX1Laap9J/77m7M0eyozDvc8SwnDf4P7MP94gwbAAo0rg3YVXT+g==', 'Unreviewed node-forge tarball');
+  'sha512-T6VRRpF3+czIGcXW/LOeoD7Ej28d8CF1UMEAbJyJRUtYMvyXAgxUPW2kbUibumvV9LiUQAznJOFyeYclzSJMMg==', 'Unreviewed node-forge tarball');
 assert.equal(metadata.dependencies.zod, undefined, 'Expo CLI still depends on vulnerable Zod');
 assert.ok(metadata.dependencies['@expo/schema-utils'], 'Expected published JSON Schema validator');
 const zodPaths = Object.keys(lock.packages).filter((p) => /(^|\/)node_modules\/zod$/.test(p));
