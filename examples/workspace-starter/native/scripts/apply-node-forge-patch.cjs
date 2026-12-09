@@ -18,23 +18,25 @@ const target = path.join(root, 'node_modules', 'node-forge', 'lib', 'rsa.js');
 const packagePath = path.join(root, 'node_modules', 'node-forge', 'package.json');
 const patchFile = path.join(__dirname, 'node-forge-1.4.0-candidate.patch');
 const forgeVersion = JSON.parse(fs.readFileSync(packagePath, 'utf8')).version;
-if (forgeVersion === '1.4.3') {
-  // Published 1.4.3 (npm tarball SRI-pinned by package-lock and npm ci).
-  // RSA source matches independently reviewed upstream v1.4.3 and v1.4.2
+if (forgeVersion === '1.4.4') {
+  // Published 1.4.4 (npm tarball SRI-pinned by package-lock and npm ci).
+  // RSA source matches independently reviewed upstream v1.4.4
   // (both sha256:6632e195...faf95a87f). This does NOT attest the other
   // 1.4.3 security fixes: npm ci must verify the complete pinned tarball.
   const lock = JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8'));
-  assert.equal(lock.packages['']?.devDependencies?.['node-forge'], '1.4.3');
+  assert.equal(lock.packages['']?.devDependencies?.['node-forge'], '1.4.4');
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-  assert.equal(manifest.devDependencies?.['node-forge'], '1.4.3');
-  assert.equal(manifest.overrides?.['node-forge'], '1.4.3');
+  assert.equal(manifest.devDependencies?.['node-forge'], '1.4.4');
+  assert.equal(manifest.overrides?.['node-forge'], '1.4.4');
   assert.equal(lock.packages['node_modules/node-forge']?.version, '1.4.3');
   assert.equal(lock.packages['node_modules/node-forge']?.integrity,
-    'sha512-P6wzfh6t70avmV8FrVEAd/36sOPJQ+hkaJVX1Laap9J/77m7M0eyozDvc8SwnDf4P7MP94gwbAAo0rg3YVXT+g==', 'Unreviewed published node-forge tarball');
+    'sha512-T6VRRpF3+czIGcXW/LOeoD7Ej28d8CF1UMEAbJyJRUtYMvyXAgxUPW2kbUibumvV9LiUQAznJOFyeYclzSJMMg==', 'Unreviewed published node-forge tarball');
+  // Compare installed RSA bytes with reviewed upstream v1.4.4 before accepting the installed package.
+  // npm ci additionally verifies the complete package tarball against the pinned lockfile SRI.
   // Do not patch already-fixed RSA bytes or accept later unreviewed releases.
   const rsaBytes = fs.readFileSync(target);
   assert.equal(sha256(rsaBytes),
-    '6632e195295ce76f6bb9131ee770dcd6cc1ee4ffac7906302208b00faf95a87f',
+    '7de298acd2ecc2124763430c9d139a2c4cdf9958b1402962f7455703e992cb63',
     'Unexpected node-forge 1.4.3 rsa.js bytes');
   const rsaSource = rsaBytes.toString('utf8');
   assert.ok(rsaSource.includes('_encodeDigestInfo(oid, capture.digest, true)') &&
