@@ -11,11 +11,11 @@ const root = path.resolve(__dirname, '..');
 const lock = JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8'));
 const expected = {
   'node_modules/picomatch': '4.0.7',
-  'node_modules/expo': '58.0.26',
-  'node_modules/expo/node_modules/@expo/cli': '58.1.21',
-  'node_modules/@expo/metro-config': '58.0.23',
+  'node_modules/expo': '58.1.2',
+  'node_modules/expo/node_modules/@expo/cli': '58.1.24',
+  'node_modules/@expo/metro-config': '58.0.26',
   'node_modules/tinyglobby': '0.2.17',
-  'node_modules/react-native': '0.88.1',
+  'node_modules/react-native': '0.88.2',
 };
 for (const [key, version] of Object.entries(expected)) {
   assert.equal(lock.packages[key]?.version, version,
