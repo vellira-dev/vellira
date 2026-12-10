@@ -6,12 +6,12 @@ This policy distinguishes technical review from owner authorization. It does not
 
 Classify the complete diff at the highest applicable risk tier; uncertainty escalates to R3.
 
-| Tier | Scope | Required review |
-| --- | --- | --- |
-| R0 | Non-authoritative documentation and content | Diff review and applicable checks |
-| R1 | Ordinary product changes and dependency maintenance | Exact-head required checks, regression evidence, technical review and owner authorization |
-| R2 | Bounded security dependency maintenance with unchanged security authority and enforcement semantics | R1 plus separate technical audit, provenance, positive and negative security evidence, rollback and explicit owner risk acceptance |
-| R3 | Changes to governance, security enforcement semantics, privileged CI/CD, production authority, public API contracts with critical impact, or Factory economic/authority boundaries | Appropriate independent review and owner authorization under existing protected rules |
+| Tier | Scope                                                                                                                                                                              | Required review                                                                                                                    |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| R0   | Non-authoritative documentation and content                                                                                                                                        | Diff review and applicable checks                                                                                                  |
+| R1   | Ordinary product changes and dependency maintenance                                                                                                                                | Exact-head required checks, regression evidence, technical review and owner authorization                                          |
+| R2   | Bounded security dependency maintenance with unchanged security authority and enforcement semantics                                                                                | R1 plus separate technical audit, provenance, positive and negative security evidence, rollback and explicit owner risk acceptance |
+| R3   | Changes to governance, security enforcement semantics, privileged CI/CD, production authority, public API contracts with critical impact, or Factory economic/authority boundaries | Appropriate independent review and owner authorization under existing protected rules                                              |
 
 R2 may include exact version, digest and source pin updates only if evidence demonstrates unchanged enforcement, trust boundaries, rejection behavior and coverage. Any changed or unproven enforcement semantics, new trusted source, bypass, weakened check, or unresolved security concern escalates to R3. A separate technical audit must be performed by a reviewer or review session that did not implement the candidate, using the full exact-head diff and source evidence; disclose its identity and limitations. An AI audit is technical evidence only, not human approval.
 
