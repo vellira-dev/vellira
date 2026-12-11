@@ -134,6 +134,10 @@ When an issue is intended to close through a pull request:
 - confirm the issue is actually closed/completed;
 - do not report a task as closed based only on an open PR or local implementation.
 
+## Review and authorization
+
+Apply [Solo-maintainer review and risk acceptance](solo-maintainer-review.md) before merge. Record the risk tier, exact-head review evidence and owner authorization. This does not waive independent review for critical changes or any required validation.
+
 ## Launch-critical strengthening
 
 Issues or pull requests labeled `launch-blocker` or `launch-critical-path` use the
