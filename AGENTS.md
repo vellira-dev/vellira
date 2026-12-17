@@ -9,7 +9,7 @@ Before proposing a maintainer or AI-assisted change:
 - Identify the root problem and any existing change-intent PR; reuse the active PR for the same problem.
 - Record relevant commit SHAs, accepted scope, risks, a minimal fix, rollback, and required positive and negative tests.
 - Estimate total Actions and provider costs, including other triggered workflows and retries. A private monthly CI budget target is not an enforced hard cap; hold discretionary paid work when authorized remaining capacity is unknown.
-- Obtain owner approval and appropriate independent review for critical CI/CD, security, production, public API, or Factory economic changes. Never self-approve a merge or deployment.
+- Obtain owner approval and appropriate independent review for critical CI/CD, security, production, public API, or Factory economic changes. Never self-approve a merge or deployment. Classify review and owner authorization using [Solo-maintainer review and risk acceptance](docs/architecture/solo-maintainer-review.md); stricter existing protected requirements prevail.
 
 Record the passport checkpoint and verification evidence in the maintainer/AI section of the existing PR template. An exact-head green test is not proof of a production deployment. After an authorized merge, append a dated private passport comment with the repository, PR and merge SHA, exact test/run IDs, deployed runtime identity if relevant, measured costs or unknowns, remaining risks, and next decision. Mark unverified results `PENDING`, `BLOCKED`, or `UNVERIFIED`, not `COMPLETED`.
 
