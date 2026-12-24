@@ -34,7 +34,7 @@
     "@storybook/react": "10.6.9",
     "@storybook/react-dom-shim": "10.6.9",
     "@storybook/react-vite": "^10.6.9",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vellira-ui/assets": "workspace:*",
     "@vellira-ui/icons": "workspace:*",
